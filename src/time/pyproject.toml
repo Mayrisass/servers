@@ -37,3 +37,10 @@ dev-dependencies = [
     "pytest>=8.3.3",
     "ruff>=0.8.1",
 ]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "h11==0.14.0",
+]
+
+[tool.uv.sources]
+h11 = { url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/9c3031ab-6c34-4587-80b9-7a25872c24f7/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }

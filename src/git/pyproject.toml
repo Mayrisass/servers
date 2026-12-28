@@ -31,6 +31,13 @@ build-backend = "hatchling.build"
 
 [tool.uv]
 dev-dependencies = ["pyright>=1.1.389", "ruff>=0.7.3", "pytest>=8.0.0"]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "h11==0.14.0",
+]
+
+[tool.uv.sources]
+h11 = { url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/9c3031ab-6c34-4587-80b9-7a25872c24f7/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
